@@ -16,6 +16,7 @@ Test checklists, one group per branch or batch of work, in the order it was done
 | F | 正式模式與部署 | smart-door-lock | main | F1 Arduino 通過（11-20）；F2～ 待測 |
 | H | v2.11 按住說話 + HTTPS、省電 | smart-door-lock | `feat/https-talk` | merged `5e1a57c`（PR #6），H1～H10 全部通過，已歸檔 |
 | G | 對講機喇叭音量、聆聽免 PIN | smart-door-lock | `fix/intercom-volume`、`feat/listen-without-pin` | merged `e642f8c`，Pi 5 部分測過（G1） |
+| I | Arduino USB 斷線後自動重連 | smart-door-lock | `fix/arduino-eio` | committed `3860008`；Mac 213 passed / 4 skipped，Pi 待測 |
 
 ## 2026-11-16 · Pi 5 驗收（[[Plan]] Phase 1）
 
@@ -112,3 +113,16 @@ Test checklists, one group per branch or batch of work, in the order it was done
 ## 2026-11-18 · 對講以對話為主
 
 Done: [[Test Queue Archive#2026-11-18 · 對講以對話為主]]
+
+## 2026-11-26 · Arduino USB 斷線
+
+> [!todo]- Group I · Arduino USB 斷線後自動重連（smart-door-lock）
+> **Branch** `fix/arduino-eio` · **Status** committed `3860008`（本地，未 push）；Mac 213 passed / 4 skipped（新測試沒修正時會失敗）；Pi 還沒部署
+> 改到：`smartlock/arduino.py`、`tests/test_units.py`
+> **Why**：11-25 正式模式 Arduino USB 斷線後，`send()` 丟出 `termios.error`（不是 `OSError`）沒被接住：手機開 / 上鎖都噴 traceback、序列埠沒關所以 watchdog 不會重連，Ctrl+C 結束時上鎖也失敗。斷線本身的原因還沒查（Pi 離線）。
+> - [ ] **I1 Pi 上 pytest**
+>     - Expect：216 → 217 passed
+> - [ ] **I2 跑 `run` 時拔掉再插回 Arduino USB**
+>     - Expect：手機按開鎖回「連線中斷」而不是噴 traceback；插回 3～6 秒內 log 出現「Arduino 已連線」，之後開鎖正常
+> - [ ] **I3 查 11-25 19:57 斷線原因**：`journalctl -k --since "2026-11-25 19:50" --until "2026-11-25 20:05"`
+>     - Expect：看得出是 USB 斷開（`usb … disconnect`）還是欠壓；對照當時鎖有沒有接、有沒有二極體

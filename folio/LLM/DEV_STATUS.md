@@ -10,7 +10,7 @@ sticker: lucide//activity
 
 ## 📅 Yesterday's Progress (2026-11-26)
 > [!abstract]- 1 items
-> - **Arduino USB 斷線後自動重連**：接住 `termios.error`，斷線回「連線中斷」並讓 watchdog 重連；`fix/arduino-eio` committed `bc84b8d`，Mac 213 passed，Pi 測試待做
+> - **Arduino USB 斷線後自動重連**：接住 `termios.error`，斷線回「連線中斷」並讓 watchdog 重連；`fix/arduino-eio` committed `3860008`，Mac 213 passed，Pi 測試待做
 
 ---
 
