@@ -226,3 +226,20 @@ def test_small_faces_are_ignored(tmp_path):
     cv2.imwrite(str(cfg.face_dir / 'eric_0.jpg'), img)
     train(cfg)
     assert FaceRecognizer.load(cfg).identify(img) == []                   # 臉寬 60 < min_face 80
+
+
+def test_arduino_send_survives_usb_unplug():
+    """USB 斷線時 pyserial 的 reset_input_buffer 丟 termios.error：要回失敗並關埠，讓 watchdog 重連。"""
+    import termios
+
+    class Dead:
+        def reset_input_buffer(self):
+            raise termios.error(5, 'Input/output error')
+
+        def close(self):
+            pass
+
+    a = Arduino(Config())
+    a.ser = Dead()
+    ok, msg = a.send('LOCK')
+    assert not ok and 'Input/output error' in msg and a.ser is None

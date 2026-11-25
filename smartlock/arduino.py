@@ -7,6 +7,7 @@ from __future__ import annotations
 import glob
 import logging
 import os
+import termios
 import threading
 import time
 
@@ -101,7 +102,7 @@ class Arduino:
                     return True
                 self.status = (f'{port} 有開啟但 Arduino 沒確認（回覆：{replies or "無"}）：'
                                f'檢查 baud={self.cfg.baud}、指令文字與 Arduino 程式')
-            except (serial.SerialException, OSError) as exc:
+            except (serial.SerialException, OSError, termios.error) as exc:  # USB 斷線時 tcflush 丟 termios.error，不是 OSError
                 self.status = f'連線失敗：{exc}'
             self._close()
             if self.status != self._last_logged:
@@ -123,7 +124,7 @@ class Arduino:
                 if not self.cfg.ack_strict:
                     return True, f'已送出 {text}（Arduino 回覆：{reply}）'
                 return False, f'已送出 {text}，但 Arduino 未確認（{reply}）'
-            except (serial.SerialException, OSError) as exc:
+            except (serial.SerialException, OSError, termios.error) as exc:  # USB 斷線時 tcflush 丟 termios.error，不是 OSError
                 self._close()
                 self.status = f'連線中斷：{exc}'
                 return False, self.status
