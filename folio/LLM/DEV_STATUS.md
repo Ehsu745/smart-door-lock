@@ -6,28 +6,25 @@ sticker: lucide//activity
 > [!IMPORTANT]
 > **LLM Instructions**: Each `/cmd-*` command is an agent skill (`LLM/skills/`); shared rules are in [[LLM_GUIDE]]. `/cmd-sync` keeps this list.
 
-## 🚀 Today's Progress (2026-11-26)
+## 🚀 Today's Progress (2026-11-27)
 
-## 📅 Yesterday's Progress (2026-11-25)
-> [!abstract]- 5 items
-> - **Pi 5 連線**：開機後約 1 分鐘才連上熱點；`指令速查` SSH 段改成全在 Mac 操作（未 commit）
-> - **Pi 5 風扇正常**：50 / 60 / 67.5°C 換檔；滿載 150 秒電壓 5.10～5.13 V、最高 67.5°C。19:21 重開是動到電源
-> - **系統紀錄改存 SD 卡**：重開後可用 `journalctl -b -1` 查上一次開機
-> - **Arduino**：`test-arduino` 通過，繼電器兩聲喀；Pi 的 `SIM_ARDUINO` 改成 0，`run` 直接連 Arduino
-> - **正式模式 Arduino USB 斷線**：19:57 起開鎖、上鎖都噴 `termios.error`，程式沒接住也不會重連
+## 📅 Yesterday's Progress (2026-11-26)
+> [!abstract]- 1 items
+> - **Arduino USB 斷線後自動重連**：接住 `termios.error`，斷線回「連線中斷」並讓 watchdog 重連；`fix/arduino-eio` committed `bc84b8d`，Mac 213 passed，Pi 測試待做
 
 ---
 
 ## ⏳ Ongoing Progress
 ### 🍓 [PI] Pi 5 實機驗證
-> [!todo]- 7 open
+> [!todo]- 8 open
 > - **v2.6～v2.10 已部署到 Pi 5（11-17），門口實測還沒做**（細項：[[Test Queue]] A～G）：
 >     - [ ] **人臉 SFace**：等相機固定在門框；門口光線下本人距離分布、戴 / 不戴眼鏡、Pi 5 速度（Group A）
 >     - [ ] **回報誤認**：margin 3 / floor 35 用門口資料驗證（Group B）
 >     - [ ] **手勢綁定**：eric、jenny 都還沒綁；Pi 上實測、iPhone / LINE 內建瀏覽器滾輪手感（Group C）
 >     - [ ] **check-face / 補拍**：相機裝好就跑（Group D）
 >     - [/] **對講機**：硬體通了，iPhone 聆聽 / 說話 / 兩顆喇叭都測過；剩門口 1 m 收音、重插後自動音量（Group E、G）
->     - [ ] **正式模式**：systemd、網頁刪除成員耗時、LINE 真實發送（Group F）；Arduino 已通（F1），裝門鎖前照用 `--sim`
+>     - [ ] **正式模式**：systemd、網頁刪除成員耗時、LINE 真實發送（Group F）；Arduino 已通（F1）。Pi 的 `SIM_ARDUINO=0`（11-25），`run` 會動到真的繼電器，要模擬加 `--sim`
+>     - [>] **Arduino USB 斷線**：11-25 正式模式 19:57 斷線，程式沒重連 → `fix/arduino-eio` 修好待 Pi 測；斷線原因待查（[[Test Queue]] I）
 >     - [x] **按住說話 + HTTPS + 省電（v2.11）**：PR #6 merged `5e1a57c`（11-23），Group H 全部通過、已歸檔
 > - [x] **成員權限**：Pi 上 jenny 是 master、eric 是 guest，使用者確認維持不變（11-17）
 > - [?] **kiwi 沒登錄成功？**：Pi 上 `faces/` 有 60 張 kiwi（11-20 14:10 拍），但 `id_map.txt` 只有 eric、jenny；還沒 train 或登錄失敗，待查
@@ -37,7 +34,8 @@ sticker: lucide//activity
 > [!todo]- 3 open
 > - [x] **Arduino 連上了（11-20）**：重新插好後 Pi 5 認得 UNO（`/dev/ttyACM0`、9600），`serial_diag.py`、`test-arduino` 都通過；步驟寫進 `指令速查.md`。裝門鎖前照用 `--sim`
 > - [x] **Pi 5 風扇接觸不良（11-20）**：系統要全速但 0 RPM、84°C 降頻 → 喬好排線約 10,000 RPM
-> - [ ] **鎖的種類**：fail-secure / fail-safe、繼電器 NO / NC 還沒確認（[[提高可靠度]]）
+> - [ ] **鎖的種類**：fail-secure / fail-safe、繼電器 NO / NC 還沒確認，三用電表量 COM / NO / NC（[[提高可靠度]]）
+> - [x] **Pi 5 風扇與電源（11-25）**：設定正常（50°C 才轉）；滿載 150 秒 5.1 V 不掉、最高 67.5°C；系統紀錄改存 SD 卡
 > - [ ] **喇叭**：品牌型號與阻抗（4 Ω / 8 Ω）看背面標示（[[對講機]]）
 > - [ ] **Pi 4 沒有 USB 鏡頭、沒接音效卡**
 
