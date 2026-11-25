@@ -6,11 +6,15 @@ sticker: lucide//activity
 > [!IMPORTANT]
 > **LLM Instructions**: Each `/cmd-*` command is an agent skill (`LLM/skills/`); shared rules are in [[LLM_GUIDE]]. `/cmd-sync` keeps this list.
 
-## 🚀 Today's Progress (2026-11-25)
+## 🚀 Today's Progress (2026-11-26)
 
-## 📅 Yesterday's Progress (2026-11-24)
-> [!abstract]- 1 items
-> - **vault 跟上 v2.11 合併**：PR #7 merged `a6a6315`（Group H 歸檔、11-23 rollover），`docs/v2.11-merged` 已刪
+## 📅 Yesterday's Progress (2026-11-25)
+> [!abstract]- 5 items
+> - **Pi 5 連線**：開機後約 1 分鐘才連上熱點；`指令速查` SSH 段改成全在 Mac 操作（未 commit）
+> - **Pi 5 風扇正常**：50 / 60 / 67.5°C 換檔；滿載 150 秒電壓 5.10～5.13 V、最高 67.5°C。19:21 重開是動到電源
+> - **系統紀錄改存 SD 卡**：重開後可用 `journalctl -b -1` 查上一次開機
+> - **Arduino**：`test-arduino` 通過，繼電器兩聲喀；Pi 的 `SIM_ARDUINO` 改成 0，`run` 直接連 Arduino
+> - **正式模式 Arduino USB 斷線**：19:57 起開鎖、上鎖都噴 `termios.error`，程式沒接住也不會重連
 
 ---
 
