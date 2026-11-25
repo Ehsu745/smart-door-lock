@@ -6,17 +6,17 @@ sticker: lucide//activity
 > [!IMPORTANT]
 > **LLM Instructions**: Each `/cmd-*` command is an agent skill (`LLM/skills/`); shared rules are in [[LLM_GUIDE]]. `/cmd-sync` keeps this list.
 
-## 🚀 Today's Progress (2026-11-24)
+## 🚀 Today's Progress (2026-11-25)
 
-## 📅 Yesterday's Progress (2026-11-23)
+## 📅 Yesterday's Progress (2026-11-24)
 > [!abstract]- 1 items
-> - **v2.11 合併進 main**：PR #6 merged `5e1a57c`，`feat/https-talk` 已刪；Group H 移到 Archive
+> - **vault 跟上 v2.11 合併**：PR #7 merged `a6a6315`（Group H 歸檔、11-23 rollover），`docs/v2.11-merged` 已刪
 
 ---
 
 ## ⏳ Ongoing Progress
 ### 🍓 [PI] Pi 5 實機驗證
-> [!todo]- 8 open
+> [!todo]- 7 open
 > - **v2.6～v2.10 已部署到 Pi 5（11-17），門口實測還沒做**（細項：[[Test Queue]] A～G）：
 >     - [ ] **人臉 SFace**：等相機固定在門框；門口光線下本人距離分布、戴 / 不戴眼鏡、Pi 5 速度（Group A）
 >     - [ ] **回報誤認**：margin 3 / floor 35 用門口資料驗證（Group B）
@@ -47,7 +47,7 @@ sticker: lucide//activity
 
 ---
 ### 🧭 [PLAN] 規劃（[[Plan]]）
-> [!todo]- 6 open
+> [!todo]- 5 open
 > - [/] **辨識模型比較 SFace vs ArcFace**：`speed`、`extract` 完成，`report` 還沒跑；暫緩，先做對講機（[[辨識模型比較]]）
 > - [ ] **可靠度第一優先**：控制器裝門內、門磁、連續失敗鎖定、用實測資料定門檻（[[提高可靠度]]）
 > - [ ] **活體偵測**：先做軟體（防偽模型、眨眼），用攻擊測試數據決定要不要買 ToF / IR（[[提高可靠度]]）
