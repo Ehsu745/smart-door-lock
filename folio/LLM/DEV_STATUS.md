@@ -6,11 +6,14 @@ sticker: lucide//activity
 > [!IMPORTANT]
 > **LLM Instructions**: Each `/cmd-*` command is an agent skill (`LLM/skills/`); shared rules are in [[LLM_GUIDE]]. `/cmd-sync` keeps this list.
 
-## 🚀 Today's Progress (2026-11-27)
+## 🚀 Today's Progress (2026-12-07)
 
 ## 📅 Yesterday's Progress (2026-11-26)
-> [!abstract]- 1 items
+> [!abstract]- 4 items
 > - **Arduino USB 斷線後自動重連**：接住 `termios.error`，斷線回「連線中斷」並讓 watchdog 重連；`fix/arduino-eio` committed `3860008`，Mac 213 passed，Pi 測試待做
+> - **LINE 額度查證**：廣播按人頭算（2 位好友 → 每次 2 則）；本月已用 23。測前看到的 178 是 10 分鐘快取的舊值
+> - **指令小抄**：給自己用的 SSH → 啟動環境 → `run` 流程，放在 `Claude outputs/`（不進 git）
+> - **Pi 4 退出本專案**：維護筆記與待辦移除；Pi 4 量過的數據留作歷史；速度實測待辦改成 Pi 5
 
 ---
 
@@ -31,21 +34,12 @@ sticker: lucide//activity
 
 ---
 ### 🔩 [HW] 硬體
-> [!todo]- 3 open
+> [!todo]- 2 open
 > - [x] **Arduino 連上了（11-20）**：重新插好後 Pi 5 認得 UNO（`/dev/ttyACM0`、9600），`serial_diag.py`、`test-arduino` 都通過；步驟寫進 `指令速查.md`。裝門鎖前照用 `--sim`
 > - [x] **Pi 5 風扇接觸不良（11-20）**：系統要全速但 0 RPM、84°C 降頻 → 喬好排線約 10,000 RPM
 > - [ ] **鎖的種類**：fail-secure / fail-safe、繼電器 NO / NC 還沒確認，三用電表量 COM / NO / NC（[[提高可靠度]]）
 > - [x] **Pi 5 風扇與電源（11-25）**：設定正常（50°C 才轉）；滿載 150 秒 5.1 V 不掉、最高 67.5°C；系統紀錄改存 SD 卡
 > - [ ] **喇叭**：品牌型號與阻抗（4 Ω / 8 Ω）看背面標示（[[對講機]]）
-> - [ ] **Pi 4 沒有 USB 鏡頭、沒接音效卡**
-
----
-### 🖥️ [PI4] Pi 4 維護
-> [!todo]- 4 open
-> - [!] **忘記登入密碼**：`sudo` 不能用，要拔 SD 卡重設，等使用者動手（步驟：[[Pi 4 維護]]）
-> - [ ] **加 Wi-Fi**：要 sudo 或在 Pi 桌面本機做；只加設定、不切換現在的連線
-> - [?] **`~/.ssh/config` 的 `Host pi4` 改用 mDNS 名稱**：寫死 IP，換網路就連不到；先問使用者
-> - [ ] **關機**：也要 sudo，使用者從桌面關
 
 ---
 ### 🧭 [PLAN] 規劃（[[Plan]]）
@@ -62,7 +56,7 @@ sticker: lucide//activity
 > [!todo]- 3 open
 > - [?] **刪 `~/FCU/CE_2026/AI_smartlock_playground/bench_input.tgz` 和 `ref_cloud_gesture_binding/`**：已用完，刪之前問使用者
 > - [ ] **PIN 改 6 位**：`python app.py set-pin`（Pi 上還是預設值）
-> - [ ] **LINE 改用 push**：設 `LINE_USER_ID`，broadcast 會發給所有好友
+> - [ ] **LINE 改用 push**：設 `LINE_USER_ID`；broadcast 按好友數扣（現在 2 人，每次 2 則），而且加好友的人都會收到
 
 ---
 ## 🏁 Last Progress
