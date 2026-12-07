@@ -1,4 +1,4 @@
-const byte RELAY_PIN = 7;
+const byte RELAY_PIN = 8;  // 原本 D7，排針斷腳卡在裡面（2026-12-07）改用 D8
 
 const byte RELAY_ON  = LOW;
 const byte RELAY_OFF = HIGH;
