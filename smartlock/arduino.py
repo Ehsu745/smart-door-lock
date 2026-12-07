@@ -113,21 +113,27 @@ class Arduino:
     def send(self, command):
         """回傳 (成功與否, 訊息)"""
         with self.lock:
-            if self.ser is None and not self.connect():
-                return False, self.status
-            try:
-                text = self.cfg.cmd_text(command)
-                confirmed, replies = self._exchange(command)
-                reply = ' / '.join(replies) if replies else '無回覆'
-                if confirmed:
-                    return True, f'已送出 {text}，Arduino 回覆：{reply}'
-                if not self.cfg.ack_strict:
-                    return True, f'已送出 {text}（Arduino 回覆：{reply}）'
-                return False, f'已送出 {text}，但 Arduino 未確認（{reply}）'
-            except (serial.SerialException, OSError, termios.error) as exc:  # USB 斷線時 tcflush 丟 termios.error，不是 OSError
-                self._close()
-                self.status = f'連線中斷：{exc}'
-                return False, self.status
+            # 繼電器放開時的干擾會讓 USB 斷線又馬上接回（舊連線失效、watchdog 看不出來）：重連後再送一次
+            for _ in range(2):
+                if self.ser is None and not self.connect():
+                    return False, self.status
+                try:
+                    text = self.cfg.cmd_text(command)
+                    confirmed, replies = self._exchange(command)
+                    reply = ' / '.join(replies) if replies else '無回覆'
+                    if confirmed:
+                        return True, f'已送出 {text}，Arduino 回覆：{reply}'
+                    if not self.cfg.ack_strict:
+                        return True, f'已送出 {text}（Arduino 回覆：{reply}）'
+                    return False, f'已送出 {text}，但 Arduino 未確認（{reply}）'
+                except (serial.SerialException, OSError, termios.error) as exc:  # USB 斷線時 tcflush 丟 termios.error，不是 OSError
+                    self._close()
+                    self.status = f'連線中斷：{exc}'
+                    log.info('Arduino %s，重新連線', self.status)
+                    deadline = time.monotonic() + 3      # USB 重新接回約 1 秒，裝置檔回來前開不了
+                    while self.port and not os.path.exists(self.port) and time.monotonic() < deadline:
+                        time.sleep(0.1)
+            return False, self.status
 
     def watchdog(self, stop):
         """背景執行：USB 拔掉時標示斷線，插回後自動重連。"""
