@@ -7,7 +7,8 @@ sticker: lucide//lock
 `Ehsu745/smart-door-lock` 是 **public**（2026-11-16 起），這個 vault 也在裡面，所以**這裡的筆記都會公開**。
 
 > [!warning] 不進 git 的東西
-> - **私人資訊**（Pi 帳號 / IP、LINE 官方帳號 ID、本名、Wi-Fi、資安待辦）：只放 repo 根目錄的 `CLAUDE.local.md`（`.gitignore` 擋著）。vault 裡只寫「見 `CLAUDE.local.md`」。之後會改放在使用者的 private md repo
+> - **私人資訊**（Pi 帳號 / IP、LINE 官方帳號 ID、本名、Wi-Fi、資安待辦）：只放 repo 根目錄的 `CLAUDE.local.md`（`.gitignore` 擋著）。vault 裡只寫「見 `CLAUDE.local.md`」
+> - **Mac ⇄ Win 同步私人檔案**：用 Syncthing（2026-11-26 起，點對點、不經雲端），不開 private repo。repo 根目錄的 `.stignore` 是白名單（只同步 `CLAUDE.local.md`、`folio/Journal`、`Claude outputs`），列在 `.git/info/exclude`，每台電腦各放一份；Syncthing 資料夾 ID `sdl-private`，保留 10 個舊版本（`.stversions/`）
 > - **Journal 日誌 / 週記**：`folio/Journal/` 被 `folio/.gitignore` 擋著，只留在本機；`/cmd-rollover` 只 commit `DEV_STATUS.md`
 > - commit 前確認沒有 `CLAUDE.local.md` 列的私人字串
 

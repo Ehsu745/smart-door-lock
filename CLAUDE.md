@@ -8,7 +8,7 @@
 
 這個 repo 用 [Folio](https://github.com/zelvet-velvet/folio) 管理進度（2026-11-16 起），**狀態不再寫在這份 CLAUDE.md**：
 - **現在在做什麼、待辦**：`folio/LLM/DEV_STATUS.md`（Today / Yesterday / Ongoing）
-- **階段規劃**：`folio/Quest/Plan.md`；各項規劃細節在 `folio/Quest/`（辨識模型比較、提高可靠度、對講機、Pi 4 維護）
+- **階段規劃**：`folio/Quest/Plan.md`；各項規劃細節在 `folio/Quest/`（辨識模型比較、提高可靠度、對講機）
 - **待驗證項目（Pi 實測）**：`folio/Quest/Test Queue.md`
 - **各版本的實作細節**（v2.6～v2.10、手機頁）：`folio/Impl/`；完成紀錄：`folio/LLM/PROGRESS_ARCHIVE.md`
 - **repo、備份、私人資訊的規則**：`folio/Notes/Repo 與私人資訊.md`
@@ -31,7 +31,7 @@ Pi Camera 3 NoIR ─▶ Raspberry Pi 5 (4GB) ──USB 序列埠──▶ Arduin
 - 手勢：MediaPipe 0.10.18 Gesture Recognizer（模型下載失敗時改用 Hands + 規則）；v2.8 起每個主人可綁定一個手勢（`gestures.json`），沒綁定用讚 / YA；連續 5 幀 → 開鎖，比錯累計 15 幀 → 失敗冷卻
 - `guest` 永遠不自動開鎖，只通知；陌生人逗留 ≥ 5 秒 → 哨兵錄影
 - Arduino：送小寫 `unlock` / `lock` + `\n`，sketch 回 `Unlocked: ...` / `Locked`，8 秒後自動上鎖
-- 接線：UNO D7 → 低電位觸發繼電器 IN；鎖用獨立 12V 電源經繼電器 COM/NO（鎖的種類與 NO/NC 還沒確認），詳見 `docs/03_硬體接線.md`
+- 接線：UNO D8 → 低電位觸發繼電器 IN（D7 排針斷了，2026-12-07 起改 D8）；鎖用獨立 12V 電源經繼電器 COM/NO（鎖的種類與 NO/NC 還沒確認），詳見 `docs/03_硬體接線.md`
 
 ## 3. 常用指令
 

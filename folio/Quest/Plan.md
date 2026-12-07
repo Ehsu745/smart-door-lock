@@ -26,4 +26,4 @@ The project's phases, for work built in planned steps and checked on its target 
 - **Phase 4: 對講機階段 3 門鈴**：按鈕 → `doorbell` 事件 → LINE + 室內喇叭（[[對講機]]）
 - **Phase 5: 活體偵測（軟體）**：防偽模型 / 眨眼，攻擊測試集前後各跑一輪（[[提高可靠度]]）
 - **Phase 6: 軟體移動偵測 + 效能量測**：低解析度幀差，沒動靜跳過辨識；量 CPU 與溫度
-- **Phase 7: HTTPS + 對講機階段 4**：Tailscale，手機對門口講話；PIN 不再明文
+- **Phase 7: HTTPS + 對講機階段 4**：✅ v2.11 已做（PR #6，Pi 5 + iPhone 測過）：改用 Pi 自簽憑證、按住說話，不用 Tailscale；PIN 走 HTTPS（[[對講機]]）

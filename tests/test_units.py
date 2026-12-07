@@ -1,5 +1,6 @@
 """設定、手勢規則、Arduino 通訊協定、QR code、訓練。"""
 import os
+import pathlib
 import select
 import sys
 import threading
@@ -226,3 +227,55 @@ def test_small_faces_are_ignored(tmp_path):
     cv2.imwrite(str(cfg.face_dir / 'eric_0.jpg'), img)
     train(cfg)
     assert FaceRecognizer.load(cfg).identify(img) == []                   # 臉寬 60 < min_face 80
+
+
+def test_arduino_send_reconnects_after_usb_glitch(tmp_path, monkeypatch):
+    """繼電器干擾讓 USB 斷線又接回：舊連線丟 termios.error → 重連後再送一次就成功。"""
+    import termios
+
+    class Dead:
+        def reset_input_buffer(self):
+            raise termios.error(5, 'Input/output error')
+
+        def close(self):
+            pass
+
+    class Alive(Dead):
+        def reset_input_buffer(self):
+            pass
+
+        def write(self, data):
+            self.sent = data
+
+        def flush(self):
+            pass
+
+        def readline(self):
+            return b'Unlocked: auto-lock in 8 seconds\r\n'
+
+    a = Arduino(Config())
+    a.ser = Dead()
+    a.port = str(tmp_path / 'ttyACM0')               # 裝置檔還沒回來：要等到出現才重連
+    reconnects, waits = [], []
+
+    def fake_sleep(s):
+        waits.append(s)
+        if len(waits) == 3:
+            pathlib.Path(a.port).touch()
+    monkeypatch.setattr(time, 'sleep', fake_sleep)
+
+    def connect():
+        assert os.path.exists(a.port)
+        reconnects.append(1)
+        a.ser = Alive()
+        return True
+    a.connect = connect
+    ok, msg = a.send('UNLOCK')
+    assert ok and 'Unlocked' in msg and len(reconnects) == 1 and len(waits) == 3
+
+    # 重連也失敗：回失敗、不丟例外
+    a.ser = Dead()
+    a.port = None
+    a.connect = lambda: False
+    ok, msg = a.send('LOCK')
+    assert not ok and 'Input/output error' in msg and a.ser is None
