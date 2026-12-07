@@ -7,6 +7,12 @@ sticker: lucide//activity
 > **LLM Instructions**: Each `/cmd-*` command is an agent skill (`LLM/skills/`); shared rules are in [[LLM_GUIDE]]. `/cmd-sync` keeps this list.
 
 ## 🚀 Today's Progress (2026-12-07)
+> [!done]+ 5 items
+> - [x] **繼電器改接 D8**：UNO 的 D7 排針斷在裡面；sketch 改 D8、Pi 上用 `arduino-cli` 燒錄，`test-arduino` 兩聲喀（`041f137`）
+> - [x] **Pi 上可以直接燒 Arduino**：`arduino-cli` 裝在 `~/.local/bin`（含 AVR 核心），不用再把 UNO 接回 Mac
+> - [x] **找到 Arduino 斷線的原因**：繼電器放開那一刻的干擾讓 Pi 關掉 USB 埠約 1 秒（`disabled by hub (EMI?)`），不是欠壓；鎖有接、沒加二極體
+> - [x] **斷線不再讓開鎖失敗**：送指令遇到斷線 → 等 USB 回來 → 重連再送一次（`2c5c006`）。Pi 5 正式模式：開鎖、馬上上鎖、自動上鎖後再開都成功，沒有失敗通知（[[Test Queue]] I 全過）
+> - [x] **私人檔案改用 Syncthing 同步**（11-26，另一個 session）：Mac ⇄ Win 點對點，只同步 `CLAUDE.local.md`、`folio/Journal`、`Claude outputs`（[[Repo 與私人資訊]]）
 
 ## 📅 Yesterday's Progress (2026-11-26)
 > [!abstract]- 4 items
@@ -27,16 +33,17 @@ sticker: lucide//activity
 >     - [ ] **check-face / 補拍**：相機裝好就跑（Group D）
 >     - [/] **對講機**：硬體通了，iPhone 聆聽 / 說話 / 兩顆喇叭都測過；剩門口 1 m 收音、重插後自動音量（Group E、G）
 >     - [ ] **正式模式**：systemd、網頁刪除成員耗時、LINE 真實發送（Group F）；Arduino 已通（F1）。Pi 的 `SIM_ARDUINO=0`（11-25），`run` 會動到真的繼電器，要模擬加 `--sim`
->     - [>] **Arduino USB 斷線**：11-25 正式模式 19:57 斷線，程式沒重連 → `fix/arduino-eio` 修好待 Pi 測；斷線原因待查（[[Test Queue]] I）
+>     - [>] **Arduino USB 斷線**：原因是繼電器 EMI；軟體重連再送已在 Pi 5 正式模式測過（[[Test Queue]] I 全過）。`fix/arduino-eio` 等 demo 後 push、開 PR
 >     - [x] **按住說話 + HTTPS + 省電（v2.11）**：PR #6 merged `5e1a57c`（11-23），Group H 全部通過、已歸檔
 > - [x] **成員權限**：Pi 上 jenny 是 master、eric 是 guest，使用者確認維持不變（11-17）
 > - [?] **kiwi 沒登錄成功？**：Pi 上 `faces/` 有 60 張 kiwi（11-20 14:10 拍），但 `id_map.txt` 只有 eric、jenny；還沒 train 或登錄失敗，待查
 
 ---
 ### 🔩 [HW] 硬體
-> [!todo]- 2 open
+> [!todo]- 3 open
 > - [x] **Arduino 連上了（11-20）**：重新插好後 Pi 5 認得 UNO（`/dev/ttyACM0`、9600），`serial_diag.py`、`test-arduino` 都通過；步驟寫進 `指令速查.md`。裝門鎖前照用 `--sim`
 > - [x] **Pi 5 風扇接觸不良（11-20）**：系統要全速但 0 RPM、84°C 降頻 → 喬好排線約 10,000 RPM
+> - [ ] **鎖兩端加 1N4007 二極體**：demo 後再加，消掉繼電器放開時讓 USB 斷線的干擾；也可試 Arduino 換 USB 埠、短 USB 線
 > - [ ] **鎖的種類**：fail-secure / fail-safe、繼電器 NO / NC 還沒確認，三用電表量 COM / NO / NC（[[提高可靠度]]）
 > - [x] **Pi 5 風扇與電源（11-25）**：設定正常（50°C 才轉）；滿載 150 秒 5.1 V 不掉、最高 67.5°C；系統紀錄改存 SD 卡
 > - [ ] **喇叭**：品牌型號與阻抗（4 Ω / 8 Ω）看背面標示（[[對講機]]）
