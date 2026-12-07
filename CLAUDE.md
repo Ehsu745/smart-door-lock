@@ -8,7 +8,7 @@
 
 這個 repo 用 [Folio](https://github.com/zelvet-velvet/folio) 管理進度（2026-11-16 起），**狀態不再寫在這份 CLAUDE.md**：
 - **現在在做什麼、待辦**：`folio/LLM/DEV_STATUS.md`（Today / Yesterday / Ongoing）
-- **階段規劃**：`folio/Quest/Plan.md`；各項規劃細節在 `folio/Quest/`（辨識模型比較、提高可靠度、對講機、Pi 4 維護）
+- **階段規劃**：`folio/Quest/Plan.md`；各項規劃細節在 `folio/Quest/`（辨識模型比較、提高可靠度、對講機）
 - **待驗證項目（Pi 實測）**：`folio/Quest/Test Queue.md`
 - **各版本的實作細節**（v2.6～v2.10、手機頁）：`folio/Impl/`；完成紀錄：`folio/LLM/PROGRESS_ARCHIVE.md`
 - **repo、備份、私人資訊的規則**：`folio/Notes/Repo 與私人資訊.md`
