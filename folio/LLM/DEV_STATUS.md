@@ -25,7 +25,7 @@ sticker: lucide//activity
 
 ## ⏳ Ongoing Progress
 ### 🍓 [PI] Pi 5 實機驗證
-> [!todo]- 8 open
+> [!todo]- 7 open
 > - **v2.6～v2.10 已部署到 Pi 5（11-17），門口實測還沒做**（細項：[[Test Queue]] A～G）：
 >     - [ ] **人臉 SFace**：等相機固定在門框；門口光線下本人距離分布、戴 / 不戴眼鏡、Pi 5 速度（Group A）
 >     - [ ] **回報誤認**：margin 3 / floor 35 用門口資料驗證（Group B）
@@ -33,7 +33,7 @@ sticker: lucide//activity
 >     - [ ] **check-face / 補拍**：相機裝好就跑（Group D）
 >     - [/] **對講機**：硬體通了，iPhone 聆聽 / 說話 / 兩顆喇叭都測過；剩門口 1 m 收音、重插後自動音量（Group E、G）
 >     - [ ] **正式模式**：systemd、網頁刪除成員耗時、LINE 真實發送（Group F）；Arduino 已通（F1）。Pi 的 `SIM_ARDUINO=0`（11-25），`run` 會動到真的繼電器，要模擬加 `--sim`
->     - [>] **Arduino USB 斷線**：原因是繼電器 EMI；軟體重連再送已在 Pi 5 正式模式測過（[[Test Queue]] I 全過）。`fix/arduino-eio` 已推上，PR #8 等合併
+>     - [x] **Arduino USB 斷線**：原因是繼電器 EMI；軟體等 USB 接回、重連再送，Pi 5 正式模式測過。PR #8 merged `82ee605`，Group I 已歸檔
 >     - [x] **按住說話 + HTTPS + 省電（v2.11）**：PR #6 merged `5e1a57c`（11-23），Group H 全部通過、已歸檔
 > - [x] **成員權限**：Pi 上 jenny 是 master、eric 是 guest，使用者確認維持不變（11-17）
 > - [?] **kiwi 沒登錄成功？**：Pi 上 `faces/` 有 60 張 kiwi（11-20 14:10 拍），但 `id_map.txt` 只有 eric、jenny；還沒 train 或登錄失敗，待查
